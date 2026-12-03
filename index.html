@@ -2034,6 +2034,107 @@
             }
         }
 
+        /* ===================================================
+           MOBILE & ALL-DEVICE RESPONSIVE SAFETY (ZERO CUT-OFF)
+        =================================================== */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .viewport-hud {
+            flex-wrap: wrap;
+            gap: 0.2rem 0.5rem;
+        }
+
+        @media (max-width: 639px) {
+            .top-hud {
+                padding: 0 0.5rem;
+                font-size: 0.58rem;
+            }
+            .hud-hide-xs {
+                display: none !important;
+            }
+            nav.site-navbar {
+                padding: 0 0.6rem;
+            }
+            nav.site-navbar .nav-inner {
+                gap: 0.4rem;
+            }
+            .brand-logo {
+                gap: 0.4rem;
+                min-width: 0;
+                flex: 1 1 auto;
+            }
+            .brand-badge {
+                width: 28px;
+                height: 28px;
+                font-size: 0.74rem;
+                flex-shrink: 0;
+            }
+            .brand-name {
+                font-size: clamp(0.76rem, 3.3vw, 0.95rem);
+                letter-spacing: 0.01em;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .nav-actions {
+                gap: 0.3rem;
+                flex-shrink: 0;
+            }
+            .sfx-toggle-btn {
+                padding: 0.38rem 0.45rem;
+                font-size: 0.65rem;
+                flex-shrink: 0;
+            }
+            .nav-actions .btn-amber {
+                padding: 0.4rem 0.58rem !important;
+                font-size: 0.68rem !important;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+            .menu-trigger-btn {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.7rem;
+                gap: 0.3rem;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+            .hero-title {
+                font-size: clamp(1.7rem, 7vw, 2.25rem);
+            }
+            .hero-cta .btn {
+                padding: 0.65rem 0.95rem;
+                font-size: 0.76rem;
+            }
+            .split-view {
+                height: auto !important;
+                aspect-ratio: 4 / 5;
+                max-height: 460px;
+            }
+            .showreel-playlist-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+            .post-header {
+                gap: 0.4rem;
+                padding: 0.65rem 0.75rem;
+            }
+            .post-badge-pill {
+                font-size: 0.56rem;
+                padding: 0.18rem 0.45rem;
+            }
+        }
+
+        @media (max-width: 390px) {
+            #sfxLabel {
+                display: none;
+            }
+            .brand-name {
+                font-size: 0.74rem;
+            }
+        }
+
         /* Responsive Breakpoints */
         @media (min-width: 640px) {
             .hero-title { font-size: 3.25rem; }
@@ -2078,8 +2179,8 @@
                 <span style="color: var(--red-rec); font-weight:700;">REC [STANDBY]</span>
                 <span style="margin: 0 6px;">|</span>
                 <span>24.000 FPS</span>
-                <span style="margin: 0 6px;">|</span>
-                <span style="color: var(--amber-cine)">180° SHUTTER</span>
+                <span class="hud-hide-xs" style="margin: 0 6px;">|</span>
+                <span class="hud-hide-xs" style="color: var(--amber-cine)">180° SHUTTER</span>
                 <span style="margin: 0 6px;">|</span>
                 <span id="liveTimecode" style="color: var(--cyan-cine);">01:00:00:00</span>
             </div>
@@ -2266,7 +2367,7 @@
                 <div class="hero-cta">
                     <button type="button" onclick="openShowreelModal('showreel')" class="btn btn-amber">▶  Watch Work </button>
                     <a href="#lighting-lab" onclick="smoothJumpTo(event, 'lighting-lab')" class="btn btn-glass">💡 Lighting Lab</a>
-                    <a href="#contact" onclick="smoothJumpTo(event, 'contact')" class="btn btn-cyan">✉ Book fDirect Shoot</a>
+                    <a href="#contact" onclick="smoothJumpTo(event, 'contact')" class="btn btn-cyan">✉ Book Direct Shoot</a>
                 </div>
 
                 <div class="hero-highlights">
@@ -2686,7 +2787,7 @@
             <!-- TIER 1: MAIN CRAFT TABS -->
             <div class="filter-row" style="margin-bottom: 0.85rem;">
                 <button onclick="setMainCraft('all')" class="filter-btn active main-craft-btn" data-craft="all">All Works</button>
-                <button onclick="setMainCraft('cinematography')" class="filter-btn main-craft-btn" data-craft="cinematography">🎥 Cinematography (2)</button>
+                <button onclick="setMainCraft('cinematography')" class="filter-btn main-craft-btn" data-craft="cinematography">🎥 Cinematography (4)</button>
                 <button onclick="setMainCraft('photography')" class="filter-btn main-craft-btn" data-craft="photography">📷 Photography Posts</button>
                 <button onclick="setMainCraft('editing')" class="filter-btn main-craft-btn" data-craft="editing">✂ Video Editing &amp; Color (4)</button>
             </div>
@@ -2703,7 +2804,7 @@
 
                 <!-- CINEMATOGRAPHY 1: Narrative Short Film -->
                 <div class="project-card" data-craft="cinematography" data-sub="narrative"
-                    onclick="openDetail('Chasing Time | A Cinematic Visual Story', 'Cinematography • Narrative', 'Satish CineVision', 'https://youtu.be/yL2uEhEPj1A?si=LBBrY6L84OT-9Byq', 'Chasing Time | A Cinematic Visual Story | Short Film')">
+                    onclick="openDetail('Chasing Time | A Cinematic Visual Story', 'Cinematography • Narrative', 'Satish CineVision', 'https://youtu.be/yL2uEhEPj1A?si=LBBrY6L84OT-9Byq', '2.35:1 widescreen narrative short film shot at India Habitat Centre, exploring solitude and the passage of time.')">
                     <div class="project-img-box">
                         <img src="https://img.youtube.com/vi/yL2uEhEPj1A/hqdefault.jpg" alt="Chasing Time Thumbnail" loading="lazy">
                         <span class="project-cat-pill">▶ Video • Cine</span>
@@ -2713,13 +2814,13 @@
                             CINEMATOGRAPHY • NARRATIVE
                         </div>
                         <h3 class="project-title">Chasing Time | A Cinematic Visual Story</h3>
-                        <p class="project-desc">Click to watch Short Film.</p>
+                        <p class="project-desc">2.35:1 widescreen narrative short film shot at IHC Delhi exploring time and solitude.</p>
                     </div>
                 </div>
 
                 <!-- CINEMATOGRAPHY 4: Short Video -->
                 <div class="project-card" data-craft="cinematography" data-sub="short-reels"
-                    onclick="openDetail('IHC Diwali Celebration Cinematic Short Video | Cinematic Highlights', 'Cinematography • Short Video', 'Director &amp; DOP', 'https://www.youtube.com/watch?v=XEL0q03YmiI', 'Cinematic highlights of the India Habitat Centre Diwali Celebration &amp; Ramleela performance featuring warm festive lighting, stage coverage, and smooth gimbal movement.')">
+                    onclick="openDetail('IHC Diwali Celebration Cinematic Short Video | Cinematic Highlights', 'Cinematography • Short Video', 'Director &amp; DOP', 'https://www.youtube.com/watch?v=XEL0q03YmiI', 'Festive event highlights from India Habitat Centre featuring glowing diyas, decorative lights, and candid Diwali moments.')">
                     <div class="project-img-box">
                         <img src="https://img.youtube.com/vi/XEL0q03YmiI/hqdefault.jpg" alt="IHC Diwali Celebration Cinematic Short Video Thumbnail" loading="lazy">
                         <span class="project-cat-pill">▶ Short Video • YT</span>
@@ -2729,7 +2830,39 @@
                             CINEMATOGRAPHY • SHORT VIDEO
                         </div>
                         <h3 class="project-title">IHC Diwali Celebration Cinematic Short Video | Cinematic Highlights</h3>
-                        <p class="project-desc">Click to watch cinematic Diwali celebration &amp; Ramleela highlights at IHC.</p>
+                        <p class="project-desc">Festive Diwali highlights at IHC Delhi with glowing diyas, lights, and candid moments.</p>
+                    </div>
+                </div>
+
+                <!-- CINEMATOGRAPHY 2: Short Film (Task 02) -->
+                <div class="project-card" data-craft="cinematography" data-sub="narrative"
+                    onclick="openDetail('Every Entry Has a Story | Cinematic Entry Sequence', 'Cinematography • Short Film', 'Satish CineVision', 'https://youtu.be/lz9yzXGS8Vw', 'A cinematic entry sequence built around beat-synced cuts, speed ramps, and a rich teal-and-orange color grade. Shot on Canon M50 Mark II and graded in Adobe Premiere Pro.')">
+                    <div class="project-img-box">
+                        <img src="https://img.youtube.com/vi/lz9yzXGS8Vw/hqdefault.jpg" alt="Every Entry Has a Story Thumbnail" loading="lazy">
+                        <span class="project-cat-pill">▶ Short Film • Cine</span>
+                    </div>
+                    <div class="project-body">
+                        <div style="font-family:var(--font-mono); font-size:0.65rem; color:var(--amber-cine); margin-bottom:2px;">
+                            CINEMATOGRAPHY • SHORT FILM
+                        </div>
+                        <h3 class="project-title">Every Entry Has a Story | Cinematic Entry Sequence</h3>
+                        <p class="project-desc">Cinematic entry sequence with beat-synced cuts, speed ramps, and a teal-and-orange grade.</p>
+                    </div>
+                </div>
+
+                <!-- CINEMATOGRAPHY 3: Event & Concert (Task 03) -->
+                <div class="project-card" data-craft="cinematography" data-sub="short-reels"
+                    onclick="openDetail('Rangoli Competition 2026 | HLC | India Habitat Centre, New Delhi', 'Cinematography • Event &amp; Concert', 'Satish CineVision', 'https://youtu.be/MRwxbT0ndks', 'Highlights from the Rangoli &amp; Festive Craft Competition at Margosa Lawn, India Habitat Centre, featuring vibrant Diwali rangolis, earthen diyas, exhibition walkthroughs, and felicitation.')">
+                    <div class="project-img-box">
+                        <img src="https://img.youtube.com/vi/MRwxbT0ndks/hqdefault.jpg" alt="Rangoli Competition 2026 IHC Thumbnail" loading="lazy">
+                        <span class="project-cat-pill">▶ Event &amp; Concert • YT</span>
+                    </div>
+                    <div class="project-body">
+                        <div style="font-family:var(--font-mono); font-size:0.65rem; color:var(--amber-cine); margin-bottom:2px;">
+                            CINEMATOGRAPHY • EVENT &amp; CONCERT
+                        </div>
+                        <h3 class="project-title">Rangoli Competition 2026 | HLC | India Habitat Centre</h3>
+                        <p class="project-desc">Rangoli Competition 2026 highlights at Margosa Lawn, IHC—diyas, rangolis, and felicitation.</p>
                     </div>
                 </div>
 
@@ -2750,23 +2883,23 @@
                             VIDEO EDITING • COLOR GRADE
                         </div>
                         <h3 class="project-title">Color Grading &amp; Cinematic Portrait Edit | Before vs After</h3>
-                        <p class="project-desc">Click to watch raw footage vs. final color grade transformation Short.</p>
+                        <p class="project-desc">Raw Log-to-Rec.709 before-and-after portrait color grade with speed ramps and skin-tone balance.</p>
                     </div>
                 </div>
 
                 <!-- VIDEO EDITING 2: YouTube Short Reel (Replaced from marked card) -->
                 <div class="project-card" data-craft="editing" data-sub="music-edit"
-                    onclick="openDetail('YouTube Short Reel | Cinematic Edit', 'Video Editing • Short Reel', 'Lead Editor', 'https://youtube.com/shorts/FPZaDtoYS_k', 'High-impact YouTube Short reel featuring dynamic edits, rhythm cutting, and immersive sound design.')">
+                    onclick="openDetail('Motion Graphics Promo | Habitat International Film Festival 2026', 'Video Editing • Motion Graphics', 'Lead Editor', 'https://youtube.com/shorts/FPZaDtoYS_k', 'Promotional motion graphics reel for the 7th Habitat International Film Festival 2026 at The Stein Auditorium, IHC New Delhi.')">
                     <div class="project-img-box">
-                        <img src="https://img.youtube.com/vi/FPZaDtoYS_k/hqdefault.jpg" alt="YouTube Short Thumbnail" loading="lazy">
-                        <span class="project-cat-pill">▶ Short Reel • YT</span>
+                        <img src="https://img.youtube.com/vi/FPZaDtoYS_k/hqdefault.jpg" alt="Habitat International Film Festival 2026 Motion Graphics Promo Thumbnail" loading="lazy">
+                        <span class="project-cat-pill">▶ Motion Graphics • YT</span>
                     </div>
                     <div class="project-body">
                         <div style="font-family:var(--font-mono); font-size:0.65rem; color:#10b981; margin-bottom:2px;">
-                            VIDEO EDITING • SHORT REEL
+                            VIDEO EDITING • MOTION GRAPHICS
                         </div>
-                        <h3 class="project-title">YouTube Short Reel | Cinematic Edit</h3>
-                        <p class="project-desc">Click to watch YouTube Short reel with dynamic beat sync and pacing.</p>
+                        <h3 class="project-title">Motion Graphics Promo | HIFF 2026</h3>
+                        <p class="project-desc">Kinetic typography promo for the 7th Habitat International Film Festival 2026 at IHC.</p>
                     </div>
                 </div>
 
@@ -2782,7 +2915,7 @@
                             VIDEO EDITING • COMMERCIAL VIDEO
                         </div>
                         <h3 class="project-title">High-Energy Cinematic Reel Edit | Satish CineVision</h3>
-                        <p class="project-desc">Click to watch high-energy commercial showroom reel edit with beat-synced pacing.</p>
+                        <p class="project-desc">Beat-synced high-energy reel edit built for sharp pacing and viewer retention.</p>
                     </div>
                 </div>
 
@@ -2798,7 +2931,7 @@
                             VIDEO EDITING • COMMERCIAL VIDEO
                         </div>
                         <h3 class="project-title">Talking Head Reel | Bridal Skincare &amp; Makeup Tips</h3>
-                        <p class="project-desc">Click to watch talking-head commercial reel edit with crisp pacing and retention flow.</p>
+                        <p class="project-desc">Bridal skincare talking-head reel with synced Hinglish captions and B-roll cutaways.</p>
                     </div>
                 </div>
 
@@ -3280,9 +3413,9 @@
                 { id: "all", label: "All Specializations" }
             ],
             cinematography: [
-                { id: "all", label: "All Cinematography (2)" },
+                { id: "all", label: "All Cinematography (4)" },
                 { id: "narrative", label: "🎬 Short Films" },
-                { id: "short-reels", label: "⚡Event & Concert" }
+                { id: "short-reels", label: "⚡ Event & Concert" }
             ],
             photography: [
                 { id: "all", label: "All Photography" },
@@ -3355,7 +3488,7 @@
                 location: "New Delhi • Golden Hour",
                 exif: "85mm • f/1.8 • Rim & Key",
                 title: "Subject 01 — Golden Hour Editorial",
-                caption: "Five distinct angles and expressions of a single subject, sculpted with warm rim light and a natural fill bounce.",
+                caption: "Five golden-hour portrait frames sculpted with warm rim light and natural fill.",
                 photos: [
                     "https://drive.google.com/file/d/1UvESdPJ4P8ISF9wK8-_9x-cmSJe0B3LF/view?usp=sharing",
                     "https://drive.google.com/file/d/1x1OEgadR6QS5jNg52dQHbLz3ZTVIxunC/view?usp=sharing",
@@ -3372,7 +3505,7 @@
                 location: "India Habitat Centre • Delhi",
                 exif: "50mm & 85mm • f/1.4 • Bokeh",
                 title: "Subject 02 — Outdoor Prime Series",
-                caption: "All six frames from Subject 02 curated in one carousel—featuring shallow depth of field and creamy background separation.",
+                caption: "Six outdoor prime-lens portraits at IHC featuring creamy bokeh and shallow depth of field.",
                 photos: [
                     "https://drive.google.com/file/d/1sr-Hxx5NWpWi6wsAGsP2jct46vdd5nmN/view?usp=sharing",
                     "https://drive.google.com/file/d/1VE7QV2SJN5h1-s6G5kpDVRvaMpLJ59SH/view?usp=sharing",
@@ -3390,7 +3523,7 @@
                 location: "Delhi NCR • Sony Alpha",
                 exif: "Sony Alpha • RAW Color Grade",
                 title: "Subject 03 — Complete Studio & Outdoor Set",
-                caption: "The complete 9-frame editorial portrait series for Subject 03, showcasing studio and outdoor lighting in a single swipeable carousel.",
+                caption: "Nine editorial portraits blending controlled studio lighting with natural outdoor frames.",
                 photos: [
                     "https://drive.google.com/file/d/1u71Gny4WaaiZnUsfN_wL7quzvOxuDuUB/view?usp=sharing",
                     "https://drive.google.com/file/d/1Fyp13s32rEY4EE_W729b2QyH0gO6NgnK/view?usp=sharing",
@@ -3411,7 +3544,7 @@
                 location: "Delhi Green Belt • Natural Light",
                 exif: "Wide Frame • RAW Color Grade",
                 title: "Nature & Atmospheric Frames",
-                caption: "Outdoor nature frames captured in natural sunlight with an organic, film-inspired color palette.",
+                caption: "Two natural-light outdoor nature frames graded with an organic, film-inspired palette.",
                 photos: [
                     "https://drive.google.com/file/d/1NEKlHLVFg7r82_ILCXuSadlzQzv-bS4-/view?usp=sharing",
                     "https://drive.google.com/file/d/1xIA4fqBN2gjYk_6YTKpBgON5I-KuuCAc/view?usp=sharing"
@@ -3422,15 +3555,36 @@
                 handle: "@satish_cinevision",
                 category: "event",
                 badge: "Event • IHC Delhi",
-                location: "Stein Auditorium, IHC New Delhi",
+                location: "The Stein Auditorium, IHC New Delhi",
                 exif: "70-200mm • Stage Lighting",
                 title: "Live Concert & Auditorium Coverage",
-                caption: "Live stage lighting and candid performance frames captured at Stein Auditorium, India Habitat Centre.",
+                caption: "Live stage and performer frames captured under concert lighting at The Stein Auditorium, IHC.",
                 photos: [
                     "https://drive.google.com/file/d/13kxYQtcuxlAg8wiTK_LdAVzIAaQMFMxU/view?usp=sharing",
                     "https://drive.google.com/file/d/1lDeh27Y5mcik2vh6AjUSTn-qE9INK4OF/view?usp=sharing",
                     "https://drive.google.com/file/d/1UBZxKTD7GB6UDgbTufv0x3lWGl8QKZUa/view?usp=sharing",
                     "https://drive.google.com/file/d/1vVkDO288XZNCsb1_rJ2-LJLuWehb_Yls/view?usp=sharing"
+                ]
+            },
+            {
+                personName: "Breast of Luck • Live Theatre",
+                handle: "@satish_cinevision",
+                category: "event",
+                badge: "Theatre • 9 Photos",
+                location: "The Stein Auditorium, IHC New Delhi",
+                exif: "Canon EOS • Stage & Q&A",
+                title: "Breast of Luck — Stage Play & Talkback (Tannishtha Chatterjee & Sharib Hashmi)",
+                caption: "Stage & talkback Q&A photography from 'Breast of Luck' with Tannishtha Chatterjee & Sharib Hashmi at The Stein Auditorium.",
+                photos: [
+                    "https://drive.google.com/file/d/16aNeAxByzCpNXO9vIRA5AdWpLiusQjEd/view?usp=sharing",
+                    "https://drive.google.com/file/d/1jTUywrtZiFuRzwbAOXsAeu0UhKtvQZaP/view?usp=sharing",
+                    "https://drive.google.com/file/d/1KCZ1cSTeNo-9iLHTzBR4P2z2nburymER/view?usp=sharing",
+                    "https://drive.google.com/file/d/1ZhnGWBB9M8bfNQcncwNpsE9XO7j3fAc-/view?usp=sharing",
+                    "https://drive.google.com/file/d/1RE2ddjDx-T8CKV91r5lS721g9_NaYeGk/view?usp=sharing",
+                    "https://drive.google.com/file/d/1g3EXlEenIMfmJUkCTDbuWcPoRQFgc7Y6/view?usp=sharing",
+                    "https://drive.google.com/file/d/1JTx3sLng0MhuOjXJZj32-HEPv0M5wwY6/view?usp=sharing",
+                    "https://drive.google.com/file/d/1Xxn8oz2QZkunYAejsge9zhrnjugbiOVD/view?usp=sharing",
+                    "https://drive.google.com/file/d/1Hy801qbzWKq6bUpRufD6sLHyTTOZAlys/view?usp=sharing"
                 ]
             }
         ];
@@ -3574,7 +3728,7 @@
             });
 
             const totalPhotoPosts = myPhotographyPosts.length;
-            const totalAll = 6 + totalPhotoPosts;
+            const totalAll = 8 + totalPhotoPosts;
             const allBtn = document.querySelector('.main-craft-btn[data-craft="all"]');
             const photoBtn = document.querySelector('.main-craft-btn[data-craft="photography"]');
             if (allBtn) allBtn.textContent = `All Works (${totalAll})`;
@@ -3643,17 +3797,17 @@
                 type: "video",
                 badge: "Event Cine • Short",
                 meta: "Cinematography • IHC",
-                title: "IHC Diwali Celebration & Ramleela",
+                title: "IHC Diwali Celebration Highlights",
                 desc: "Festive stage lighting and fluid gimbal movement at India Habitat Centre.",
                 thumb: "https://img.youtube.com/vi/XEL0q03YmiI/hqdefault.jpg",
                 actionLabel: "▶ Watch Reel",
-                onClick: () => openDetail('IHC Diwali Celebration Cinematic Short Video | Cinematic Highlights', 'Cinematography • Short Video', 'Director & DOP', 'https://www.youtube.com/watch?v=XEL0q03YmiI', 'Cinematic highlights of the India Habitat Centre Diwali Celebration & Ramleela performance featuring warm festive lighting, stage coverage, and smooth gimbal movement.')
+                onClick: () => openDetail('IHC Diwali Celebration Cinematic Short Video | Cinematic Highlights', 'Cinematography • Short Video', 'Director & DOP', 'https://www.youtube.com/watch?v=XEL0q03YmiI', 'Festive event highlights from India Habitat Centre featuring glowing diyas, decorative lights, and candid Diwali moments.')
             },
             {
                 type: "photo",
                 badge: "Live Stage • 4 Photos",
                 meta: "Event & Concert • IHC",
-                title: "Stein Auditorium Live Coverage",
+                title: "The Stein Auditorium Live Coverage",
                 desc: "Candid performance frames and dramatic concert stage lighting.",
                 thumb: getDriveImgUrl(myPhotographyPosts[4].photos[0]),
                 fallback: getDriveFallbackUrl(myPhotographyPosts[4].photos[0]),
@@ -3780,6 +3934,18 @@
                 title: "Chasing Time | A Cinematic Visual Story"
             },
             {
+                id: "lz9yzXGS8Vw",
+                tag: "Short Film",
+                cat: "Showreel • Cinematic Entry Sequence",
+                title: "Every Entry Has a Story | Cinematic Moment"
+            },
+            {
+                id: "MRwxbT0ndks",
+                tag: "Event & Concert",
+                cat: "Showreel • IHC Event Coverage",
+                title: "Rangoli Competition 2026 | HLC | India Habitat Centre"
+            },
+            {
                 id: "XEL0q03YmiI",
                 tag: "Cinematography",
                 cat: "Showreel • Event Highlights (IHC)",
@@ -3796,9 +3962,9 @@
             },
             {
                 id: "FPZaDtoYS_k",
-                tag: "Short Reel",
-                cat: "Reel • Beat Sync Edit",
-                title: "YouTube Short Reel | Cinematic Edit"
+                tag: "Motion Graphics",
+                cat: "Reel • HIFF 2026 Promo",
+                title: "Motion Graphics Promo | Habitat International Film Festival 2026"
             },
             {
                 id: "lSjPsSsefxg",
@@ -3846,7 +4012,7 @@
             const iframe = document.getElementById('showreelIframe');
             const titleEl = document.getElementById('showreelActiveTitle');
             const catEl = document.getElementById('showreelActiveCat');
-            if (iframe) iframe.src = `https://www.youtube.com/embed/${item.id}?autoplay=1`;
+            if (iframe) iframe.src = `https://www.youtube.com/embed/${item.id}?autoplay=1&start=0&rel=0`;
             if (titleEl) titleEl.textContent = item.title;
             const label = activePlaylistMode === 'reels' ? 'REEL' : 'SHOWREEL';
             if (catEl) catEl.textContent = `${item.cat} • ${label} ${idx + 1} OF ${list.length}`;
@@ -3902,7 +4068,7 @@
                 } else if (mediaUrl.includes('youtube.com/watch?v=')) {
                     videoId = mediaUrl.split('v=')[1].split('&')[0];
                 }
-                mediaContainer.innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${videoId}?autoplay=1" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border:none;"></iframe>`;
+                mediaContainer.innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${videoId}?autoplay=1&start=0&rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border:none;"></iframe>`;
             } else {
                 const resolvedUrl = getDriveImgUrl(mediaUrl);
                 const fallbackUrl = getDriveFallbackUrl(mediaUrl);
