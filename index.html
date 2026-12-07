@@ -216,7 +216,8 @@
             top: 0;
             left: 0;
             right: 0;
-            height: 28px;
+            min-height: 28px;
+            height: auto;
             background: rgba(6, 7, 10, 0.96);
             border-bottom: 1px solid rgba(255, 255, 255, 0.07);
             z-index: 990;
@@ -386,8 +387,9 @@
         #featureMenuModal {
             position: fixed;
             inset: 0;
-            width: 100vw;
+            width: 100%;
             height: 100vh;
+            height: 100dvh;
             background: rgba(4, 5, 8, 0.98);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
@@ -395,7 +397,8 @@
             display: none;
             flex-direction: column;
             overflow-y: auto;
-            padding: 1.25rem 1rem 3.5rem;
+            -webkit-overflow-scrolling: touch;
+            padding: max(1.25rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(3.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
         }
 
         #featureMenuModal.active {
@@ -799,12 +802,14 @@
         .split-view {
             position: relative;
             width: 100%;
-            height: 560px;
+            aspect-ratio: 4 / 5;
+            max-height: min(640px, 72dvh);
             border-radius: 0.85rem;
             overflow: hidden;
             border: 1px solid var(--border-amber);
             cursor: ew-resize;
             user-select: none;
+            touch-action: pan-y;
             background: #040507;
             box-shadow: 0 20px 50px rgba(0,0,0,0.9);
         }
@@ -1503,15 +1508,16 @@
         .modal-overlay {
             position: fixed;
             inset: 0;
-            width: 100vw;
+            width: 100%;
             height: 100vh;
+            height: 100dvh;
             background: rgba(0, 0, 0, 0.94);
             backdrop-filter: blur(8px);
             z-index: 99999;
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 1rem;
+            padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
         }
 
         .modal-overlay.open {
@@ -1527,7 +1533,9 @@
             padding: 1.25rem;
             position: relative;
             max-height: 92vh;
+            max-height: 92dvh;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .modal-close-btn {
@@ -2132,6 +2140,20 @@
             }
             .brand-name {
                 font-size: 0.74rem;
+            }
+            .top-hud .inner {
+                gap: 0.25rem;
+                font-size: 0.54rem;
+            }
+            .modal-box {
+                padding: 0.9rem;
+            }
+        }
+        @media (hover: none) {
+            .carousel-nav-btn {
+                opacity: 0.92;
+                min-width: 36px;
+                min-height: 36px;
             }
         }
 
@@ -2753,11 +2775,11 @@
 
                 <div class="split-view" id="splitCanvas" style="position:relative; width:100%; aspect-ratio: 4 / 5; max-height: 640px; background:#06070a; overflow:hidden; border-radius:0.75rem; border:1px solid var(--border-subtle); cursor:ew-resize; user-select:none;">
                     <!-- Final Graded Image (Full view, zero cropping) -->
-                    <img src="https://lh3.googleusercontent.com/d/1Z9PH2s5XWABjxJClvmLQZ2E8-9lNyzHg=w1200" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1Z9PH2s5XWABjxJClvmLQZ2E8-9lNyzHg&sz=w1200';" alt="Final Color Graded" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center center; background:#06070a;">
+                    <img src="https://lh3.googleusercontent.com/d/1Z9PH2s5XWABjxJClvmLQZ2E8-9lNyzHg=w1200" data-drive-id="1Z9PH2s5XWABjxJClvmLQZ2E8-9lNyzHg" onerror="handleMediaFallback(this, 'Final Rec.709 Color Grade', 'photo')" alt="Final Color Graded" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center center; background:#06070a;">
 
                     <!-- Raw Log Image -->
                     <div class="raw-clip" id="rawClip" style="position:absolute; inset:0; width:50%; overflow:hidden; border-right:2px solid var(--amber-cine);">
-                        <img src="https://lh3.googleusercontent.com/d/10-8Asr1JkEPOMksGTiwWSg1PyR3odHvl=w1200" onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=10-8Asr1JkEPOMksGTiwWSg1PyR3odHvl&sz=w1200';" alt="Raw Log" style="position:absolute; top:0; left:0; width:1000px; height:100%; max-width:none; object-fit:contain; object-position:center center; background:#06070a; filter: saturate(0.25) brightness(1.2) contrast(0.85);">
+                        <img src="https://lh3.googleusercontent.com/d/10-8Asr1JkEPOMksGTiwWSg1PyR3odHvl=w1200" data-drive-id="10-8Asr1JkEPOMksGTiwWSg1PyR3odHvl" onerror="handleMediaFallback(this, 'S-Log3 Flat Raw', 'photo')" alt="Raw Log" style="position:absolute; top:0; left:0; width:100%; height:100%; max-width:none; object-fit:contain; object-position:center center; background:#06070a; filter: saturate(0.25) brightness(1.2) contrast(0.85);">
                     </div>
 
                     <span class="tag-badge raw">S-LOG3 FLAT RAW</span>
@@ -2834,16 +2856,16 @@
                     </div>
                 </div>
 
-                <!-- CINEMATOGRAPHY 2: Short Film (Task 02) -->
-                <div class="project-card" data-craft="cinematography" data-sub="narrative"
-                    onclick="openDetail('Every Entry Has a Story | Cinematic Entry Sequence', 'Cinematography • Short Film', 'Satish CineVision', 'https://youtu.be/lz9yzXGS8Vw', 'A cinematic entry sequence built around beat-synced cuts, speed ramps, and a rich teal-and-orange color grade. Shot on Canon M50 Mark II and graded in Adobe Premiere Pro.')">
+                <!-- CINEMATOGRAPHY 2: Short Reel -->
+                <div class="project-card" data-craft="cinematography" data-sub="short-reel"
+                    onclick="openDetail('Every Entry Has a Story | Cinematic Entry Sequence', 'Cinematography • Short Reel', 'Satish CineVision', 'https://youtu.be/lz9yzXGS8Vw', 'A cinematic entry sequence built around beat-synced cuts, speed ramps, and a rich teal-and-orange color grade. Shot on Canon M50 Mark II and graded in Adobe Premiere Pro.')">
                     <div class="project-img-box">
                         <img src="https://img.youtube.com/vi/lz9yzXGS8Vw/hqdefault.jpg" alt="Every Entry Has a Story Thumbnail" loading="lazy">
-                        <span class="project-cat-pill">▶ Short Film • Cine</span>
+                        <span class="project-cat-pill">▶ Short Reel • Cine</span>
                     </div>
                     <div class="project-body">
                         <div style="font-family:var(--font-mono); font-size:0.65rem; color:var(--amber-cine); margin-bottom:2px;">
-                            CINEMATOGRAPHY • SHORT FILM
+                            CINEMATOGRAPHY • SHORT REEL
                         </div>
                         <h3 class="project-title">Every Entry Has a Story | Cinematic Entry Sequence</h3>
                         <p class="project-desc">Cinematic entry sequence with beat-synced cuts, speed ramps, and a teal-and-orange grade.</p>
@@ -2873,17 +2895,17 @@
 
                 <!-- VIDEO EDITING 1: Color Grading & Film Look -->
                 <div class="project-card" data-craft="editing" data-sub="color-grading"
-                    onclick="openDetail('Color Grading &amp; Cinematic Portrait Edit | Before vs After', 'Video Editing • Color Grading', 'Colorist &amp; Editor', 'https://www.youtube.com/shorts/JHOIiyb1DiQ', 'Before-and-after raw footage to cinematic portrait color grading transformation with rich contrast, vibrant tones, and smooth pacing.')">
+                    onclick="openDetail('Every Entry Has a Story | Cinematic Entry Sequence', 'Video Editing • Color Grading', 'Colorist &amp; Editor', 'https://youtu.be/lz9yzXGS8Vw', 'A cinematic entry sequence built around beat-synced cuts, speed ramps, and a rich teal-and-orange color grade. Shot on Canon M50 Mark II and graded in Adobe Premiere Pro.')">
                     <div class="project-img-box">
-                        <img src="https://img.youtube.com/vi/JHOIiyb1DiQ/hqdefault.jpg" alt="Color Grading & Cinematic Portrait Edit Thumbnail" loading="lazy">
+                        <img src="https://img.youtube.com/vi/lz9yzXGS8Vw/hqdefault.jpg" alt="Every Entry Has a Story Thumbnail" loading="lazy">
                         <span class="project-cat-pill">▶ Color Grading • YT</span>
                     </div>
                     <div class="project-body">
                         <div style="font-family:var(--font-mono); font-size:0.65rem; color:#10b981; margin-bottom:2px;">
                             VIDEO EDITING • COLOR GRADE
                         </div>
-                        <h3 class="project-title">Color Grading &amp; Cinematic Portrait Edit | Before vs After</h3>
-                        <p class="project-desc">Raw Log-to-Rec.709 before-and-after portrait color grade with speed ramps and skin-tone balance.</p>
+                        <h3 class="project-title">Every Entry Has a Story | Cinematic Entry Sequence</h3>
+                        <p class="project-desc">Beat-synced cuts, speed ramps, and a rich teal-and-orange color grade in Adobe Premiere Pro.</p>
                     </div>
                 </div>
 
@@ -3374,12 +3396,17 @@
         if (rangeInput && splitCanvas) {
             const rawImg = document.querySelector('#rawClip img');
             function syncRawImageWidth() {
-                if (rawImg && splitCanvas) {
+                if (rawImg && splitCanvas && splitCanvas.offsetWidth > 0) {
                     rawImg.style.width = splitCanvas.offsetWidth + 'px';
                 }
             }
+            if (typeof ResizeObserver !== 'undefined') {
+                new ResizeObserver(syncRawImageWidth).observe(splitCanvas);
+            }
             window.addEventListener('resize', syncRawImageWidth);
+            window.addEventListener('orientationchange', () => setTimeout(syncRawImageWidth, 120));
             window.addEventListener('DOMContentLoaded', syncRawImageWidth);
+            window.addEventListener('load', syncRawImageWidth);
             setTimeout(syncRawImageWidth, 100);
         }
 
@@ -3415,6 +3442,7 @@
             cinematography: [
                 { id: "all", label: "All Cinematography (4)" },
                 { id: "narrative", label: "🎬 Short Films" },
+                { id: "short-reel", label: "🎞️ Short Reel" },
                 { id: "short-reels", label: "⚡ Event & Concert" }
             ],
             photography: [
@@ -3591,6 +3619,11 @@
 
         const postSlideState = {};
 
+        // Optional local or alternate CDN backup map:
+        // Add entries like: "DRIVE_ID": "./assets/media/my-photo.jpg"
+        // Or upload files to ./assets/media/<DRIVE_ID>.jpg on GitHub Pages so they work even if Drive links are deleted.
+        const MEDIA_BACKUP_MAP = {};
+
         function extractDriveId(input) {
             if (!input) return "";
             const str = input.trim();
@@ -3603,20 +3636,82 @@
 
         function getDriveImgUrl(linkOrId) {
             const str = (linkOrId || "").trim();
+            if (!str) return buildFallbackSvg("Media Unavailable", "photo");
+            const id = extractDriveId(str);
+            if (MEDIA_BACKUP_MAP[id]) return MEDIA_BACKUP_MAP[id];
             if (str.startsWith("http") && !str.includes("drive.google.com") && !str.includes("googleusercontent.com")) {
                 return str;
             }
-            const id = extractDriveId(str);
             return `https://lh3.googleusercontent.com/d/${id}=w1200`;
         }
 
         function getDriveFallbackUrl(linkOrId) {
             const str = (linkOrId || "").trim();
+            if (!str) return buildFallbackSvg("Media Unavailable", "photo");
             if (str.startsWith("http") && !str.includes("drive.google.com") && !str.includes("googleusercontent.com")) {
                 return str;
             }
             const id = extractDriveId(str);
             return `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
+        }
+
+        function buildFallbackSvg(label, kind) {
+            const safeLabel = String(label || "SATISH CINEVISION")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .slice(0, 42);
+            const tag = kind === "video" ? "VIDEO PREVIEW" : "PHOTO ARCHIVE";
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0b0e16"/>
+                        <stop offset="100%" stop-color="#141926"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="500" fill="url(#g)"/>
+                <rect x="24" y="24" width="752" height="452" rx="16" fill="none" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="2"/>
+                <text x="400" y="215" fill="#f59e0b" font-family="monospace" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="3">${tag}</text>
+                <text x="400" y="260" fill="#ffffff" font-family="sans-serif" font-size="24" font-weight="700" text-anchor="middle">${safeLabel}</text>
+                <text x="400" y="302" fill="#94a3b8" font-family="monospace" font-size="14" text-anchor="middle">SATISH CINEVISION • SAFE FALLBACK FRAME</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+
+        function handleMediaFallback(imgEl, label, kind) {
+            if (!imgEl) return;
+            const step = parseInt(imgEl.dataset.fbStep || "0", 10);
+            const rawId = imgEl.dataset.driveId || extractDriveId(imgEl.getAttribute("src") || "");
+            const ytId = imgEl.dataset.ytId || "";
+
+            if (ytId) {
+                if (step === 0) {
+                    imgEl.dataset.fbStep = "1";
+                    imgEl.src = `https://img.youtube.com/vi/${ytId}/mqdefault.jpg`;
+                    return;
+                }
+                imgEl.onerror = null;
+                imgEl.src = buildFallbackSvg(label || "YouTube Video", "video");
+                return;
+            }
+
+            if (step === 0 && rawId && !rawId.startsWith("http")) {
+                imgEl.dataset.fbStep = "1";
+                imgEl.src = `https://drive.google.com/thumbnail?id=${rawId}&sz=w1200`;
+                return;
+            }
+            if (step === 1 && rawId && !rawId.startsWith("http")) {
+                imgEl.dataset.fbStep = "2";
+                imgEl.src = `./assets/media/${rawId}.jpg`;
+                return;
+            }
+            if (step === 2 && rawId && !rawId.startsWith("http")) {
+                imgEl.dataset.fbStep = "3";
+                imgEl.src = `./assets/media/${rawId}.webp`;
+                return;
+            }
+            imgEl.onerror = null;
+            imgEl.src = buildFallbackSvg(label || "Satish CineVision", kind || "photo");
         }
 
         function changePostSlide(event, postIdx, direction) {
@@ -3659,8 +3754,9 @@
                 const slidesHtml = post.photos.map((link, sIdx) => `
                     <img class="carousel-slide ${sIdx === 0 ? 'active' : ''}"
                          src="${getDriveImgUrl(link)}"
-                         onerror="this.onerror=null;this.src='${getDriveFallbackUrl(link)}';"
-                         alt="${post.title} (${sIdx + 1})"
+                         data-drive-id="${escapeHtmlAttr(extractDriveId(link))}"
+                         onerror="handleMediaFallback(this, '${escapeHtmlAttr(post.title)}', 'photo');"
+                         alt="${escapeHtmlAttr(post.title)} (${sIdx + 1})"
                          loading="lazy">
                 `).join('');
 
@@ -3747,81 +3843,190 @@
 
         renderPhotographyPosts();
 
+        function syncPortfolioCounts() {
+            const allCards = document.querySelectorAll('#portfolioGrid .project-card');
+            const cineCount = document.querySelectorAll('#portfolioGrid .project-card[data-craft="cinematography"]').length;
+            const editCount = document.querySelectorAll('#portfolioGrid .project-card[data-craft="editing"]').length;
+            const photoCount = myPhotographyPosts.length;
+
+            const allBtn = document.querySelector('.main-craft-btn[data-craft="all"]');
+            const cineBtn = document.querySelector('.main-craft-btn[data-craft="cinematography"]');
+            const editBtn = document.querySelector('.main-craft-btn[data-craft="editing"]');
+            const photoBtn = document.querySelector('.main-craft-btn[data-craft="photography"]');
+
+            if (allBtn) allBtn.textContent = `All Works (${allCards.length})`;
+            if (cineBtn) cineBtn.textContent = `🎥 Cinematography (${cineCount})`;
+            if (editBtn) editBtn.textContent = `✂ Video Editing & Color (${editCount})`;
+            if (photoBtn) photoBtn.textContent = `📷 Photography (${photoCount} Posts)`;
+
+            if (subTypesData.cinematography && subTypesData.cinematography[0]) {
+                subTypesData.cinematography[0].label = `All Cinematography (${cineCount})`;
+            }
+            if (subTypesData.editing && subTypesData.editing[0]) {
+                subTypesData.editing[0].label = `All Video Editing (${editCount})`;
+            }
+        }
+        syncPortfolioCounts();
+
         // =========================================================
-        // 4B. HOME LIVE PROJECT GALLERY (DYNAMIC WORK SHOWCASE)
+        // 4B. HOME LIVE PROJECT GALLERY (FUTURE-PROOF WORK SHOWCASE)
         // =========================================================
+        function escapeHtmlAttr(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function extractYouTubeId(url) {
+            if (!url) return '';
+            const match = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:shorts\/|embed\/|watch\?(?:.*&)?v=))([a-zA-Z0-9_-]{11})/);
+            return match ? match[1] : '';
+        }
+
+        function getSafePostIndex(item) {
+            if (item.postName) {
+                const found = myPhotographyPosts.findIndex(p => p.personName === item.postName);
+                if (found !== -1) return found;
+            }
+            if (typeof item.postIndex === 'number' && myPhotographyPosts[item.postIndex]) {
+                return item.postIndex;
+            }
+            return -1;
+        }
+
+        function resolveLiveItemThumb(item) {
+            if (item.type === 'photo') {
+                const pIdx = getSafePostIndex(item);
+                const firstPhoto = pIdx !== -1 && Array.isArray(myPhotographyPosts[pIdx].photos)
+                    ? myPhotographyPosts[pIdx].photos[0]
+                    : (item.thumb || '');
+                return {
+                    src: firstPhoto ? getDriveImgUrl(firstPhoto) : '',
+                    fallback: firstPhoto ? getDriveFallbackUrl(firstPhoto) : '',
+                    driveId: firstPhoto ? extractDriveId(firstPhoto) : ''
+                };
+            }
+            const ytId = item.youtubeId || extractYouTubeId(item.mediaUrl);
+            if (ytId) {
+                return {
+                    src: item.thumb || `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`,
+                    fallback: `https://img.youtube.com/vi/${ytId}/mqdefault.jpg`
+                };
+            }
+            return {
+                src: item.thumb || '',
+                fallback: item.fallback || ''
+            };
+        }
+
+        // Declarative Live Gallery Items: future updates only need simple data fields
         const liveGalleryItems = [
             {
                 type: "video",
                 badge: "Short Film • 24 FPS",
                 meta: "Cinematography • Narrative",
                 title: "Chasing Time | A Cinematic Visual Story",
+                detailTitle: "Chasing Time | A Cinematic Visual Story",
+                role: "Satish CineVision",
                 desc: "Narrative short film exploring motivated lighting, framing, and emotional pacing.",
-                thumb: "https://img.youtube.com/vi/yL2uEhEPj1A/hqdefault.jpg",
-                actionLabel: "▶ Watch Film",
-                onClick: () => openDetail('Chasing Time | A Cinematic Visual Story', 'Cinematography • Narrative', 'Satish CineVision', 'https://youtu.be/yL2uEhEPj1A?si=LBBrY6L84OT-9Byq', 'Chasing Time | A Cinematic Visual Story | Short Film')
+                detailDesc: "Chasing Time | A Cinematic Visual Story | Short Film",
+                youtubeId: "yL2uEhEPj1A",
+                mediaUrl: "https://youtu.be/yL2uEhEPj1A?si=LBBrY6L84OT-9Byq",
+                actionLabel: "▶ Watch Film"
             },
             {
                 type: "photo",
+                postIndex: 0,
+                postName: "Portrait Series • 01",
                 badge: "Editorial • 5 Photos",
                 meta: "Portrait Series • 01",
                 title: "Subject 01 — Golden Hour Editorial",
                 desc: "Warm rim light and natural fill bounce across five distinct portrait angles.",
-                thumb: getDriveImgUrl(myPhotographyPosts[0].photos[0]),
-                fallback: getDriveFallbackUrl(myPhotographyPosts[0].photos[0]),
-                actionLabel: "🖼️ View Series",
-                onClick: () => openPhotoPostModal(0)
+                actionLabel: "🖼️ View Series"
             },
             {
                 type: "video",
-                badge: "Color Grade • Short",
-                meta: "Post-Production • DIT",
-                title: "Color Grading & Cinematic Portrait Edit",
-                desc: "Before-and-after raw S-Log3 footage transformed into a rich Rec.709 film look.",
-                thumb: "https://img.youtube.com/vi/JHOIiyb1DiQ/hqdefault.jpg",
-                actionLabel: "▶ Watch Edit",
-                onClick: () => openDetail('Color Grading & Cinematic Portrait Edit | Before vs After', 'Video Editing • Color Grading', 'Colorist & Editor', 'https://www.youtube.com/shorts/JHOIiyb1DiQ', 'Before-and-after raw footage to cinematic portrait color grading transformation with rich contrast, vibrant tones, and smooth pacing.')
+                badge: "Short Reel • Color Grade",
+                meta: "Cinematography & Edit",
+                title: "Every Entry Has a Story | Cinematic Entry Sequence",
+                detailTitle: "Every Entry Has a Story | Cinematic Entry Sequence",
+                detailCat: "Cinematography • Short Reel",
+                role: "Satish CineVision",
+                desc: "Beat-synced cuts, speed ramps, and a rich teal-and-orange color grade.",
+                detailDesc: "A cinematic entry sequence built around beat-synced cuts, speed ramps, and a rich teal-and-orange color grade. Shot on Canon M50 Mark II and graded in Adobe Premiere Pro.",
+                youtubeId: "lz9yzXGS8Vw",
+                mediaUrl: "https://youtu.be/lz9yzXGS8Vw",
+                actionLabel: "▶ Watch Reel"
             },
             {
                 type: "photo",
+                postIndex: 1,
+                postName: "Portrait Series • 02",
                 badge: "Prime Optics • 6 Photos",
                 meta: "Portrait Series • 02",
                 title: "Subject 02 — Outdoor Prime Series",
                 desc: "Shallow depth of field and creamy background separation at f/1.4.",
-                thumb: getDriveImgUrl(myPhotographyPosts[1].photos[0]),
-                fallback: getDriveFallbackUrl(myPhotographyPosts[1].photos[0]),
-                actionLabel: "🖼️ View Series",
-                onClick: () => openPhotoPostModal(1)
+                actionLabel: "🖼️ View Series"
             },
             {
                 type: "video",
                 badge: "Event Cine • Short",
                 meta: "Cinematography • IHC",
                 title: "IHC Diwali Celebration Highlights",
+                detailTitle: "IHC Diwali Celebration Cinematic Short Video | Cinematic Highlights",
+                detailCat: "Cinematography • Short Video",
+                role: "Director & DOP",
                 desc: "Festive stage lighting and fluid gimbal movement at India Habitat Centre.",
-                thumb: "https://img.youtube.com/vi/XEL0q03YmiI/hqdefault.jpg",
-                actionLabel: "▶ Watch Reel",
-                onClick: () => openDetail('IHC Diwali Celebration Cinematic Short Video | Cinematic Highlights', 'Cinematography • Short Video', 'Director & DOP', 'https://www.youtube.com/watch?v=XEL0q03YmiI', 'Festive event highlights from India Habitat Centre featuring glowing diyas, decorative lights, and candid Diwali moments.')
+                detailDesc: "Festive event highlights from India Habitat Centre featuring glowing diyas, decorative lights, and candid Diwali moments.",
+                youtubeId: "XEL0q03YmiI",
+                mediaUrl: "https://www.youtube.com/watch?v=XEL0q03YmiI",
+                actionLabel: "▶ Watch Film"
+            },
+            {
+                type: "video",
+                badge: "Event & Concert • YT",
+                meta: "Cinematography • HLC IHC",
+                title: "Rangoli Competition 2026 | HLC | India Habitat Centre",
+                detailTitle: "Rangoli Competition 2026 | HLC | India Habitat Centre, New Delhi",
+                detailCat: "Cinematography • Event & Concert",
+                role: "Satish CineVision",
+                desc: "Highlights from Margosa Lawn, IHC featuring vibrant Diwali rangolis, earthen diyas, and felicitation.",
+                detailDesc: "Highlights from the Rangoli & Festive Craft Competition at Margosa Lawn, India Habitat Centre, featuring vibrant Diwali rangolis, earthen diyas, exhibition walkthroughs, and felicitation.",
+                youtubeId: "MRwxbT0ndks",
+                mediaUrl: "https://youtu.be/MRwxbT0ndks",
+                actionLabel: "▶ Watch Film"
             },
             {
                 type: "photo",
+                postIndex: 4,
+                postName: "Event & Concert Coverage",
                 badge: "Live Stage • 4 Photos",
                 meta: "Event & Concert • IHC",
                 title: "The Stein Auditorium Live Coverage",
                 desc: "Candid performance frames and dramatic concert stage lighting.",
-                thumb: getDriveImgUrl(myPhotographyPosts[4].photos[0]),
-                fallback: getDriveFallbackUrl(myPhotographyPosts[4].photos[0]),
-                actionLabel: "🖼️ View Series",
-                onClick: () => openPhotoPostModal(4)
+                actionLabel: "🖼️ View Series"
+            },
+            {
+                type: "photo",
+                postIndex: 5,
+                postName: "Breast of Luck • Live Theatre",
+                badge: "Theatre • 9 Photos",
+                meta: "Event & Theatre • IHC",
+                title: "Breast of Luck — Stage Play & Talkback (Tannishtha Chatterjee & Sharib Hashmi)",
+                desc: "Stage play & talkback Q&A photography at The Stein Auditorium, India Habitat Centre.",
+                actionLabel: "🖼️ View Series"
             }
         ];
 
         let currentLiveFilter = "all";
 
         function filterLiveGallery(type) {
-            currentLiveFilter = type;
+            currentLiveFilter = ['all', 'video', 'photo'].includes(type) ? type : 'all';
             document.querySelectorAll('.live-filter-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.getAttribute('data-live') === type);
+                btn.classList.toggle('active', btn.getAttribute('data-live') === currentLiveFilter);
             });
             renderLiveGallery();
         }
@@ -3830,25 +4035,40 @@
             const grid = document.getElementById('liveGalleryGrid');
             if (!grid) return;
 
-            const filtered = currentLiveFilter === 'all'
-                ? liveGalleryItems
-                : liveGalleryItems.filter(item => item.type === currentLiveFilter);
+            const indexedItems = liveGalleryItems
+                .map((item, origIdx) => ({ item, origIdx }))
+                .filter(({ item }) => currentLiveFilter === 'all' || item.type === currentLiveFilter);
 
-            grid.innerHTML = filtered.map((item, idx) => {
-                const origIdx = liveGalleryItems.indexOf(item);
-                const fallbackAttr = item.fallback ? `onerror="this.onerror=null;this.src='${item.fallback}';"` : '';
+            if (indexedItems.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column:1/-1; text-align:center; padding:2rem; color:var(--text-muted); font-family:var(--font-mono); font-size:0.8rem;">
+                        No featured items found in this category.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = indexedItems.map(({ item, origIdx }) => {
+                const media = resolveLiveItemThumb(item);
+                const ytAttr = item.type === 'video' && item.youtubeId
+                    ? `data-yt-id="${escapeHtmlAttr(extractYouTubeId(item.youtubeId))}"`
+                    : '';
+                const driveAttr = media.driveId
+                    ? `data-drive-id="${escapeHtmlAttr(media.driveId)}"`
+                    : '';
+                const fallbackAttr = `onerror="handleMediaFallback(this, '${escapeHtmlAttr(item.title)}', '${item.type === 'video' ? 'video' : 'photo'}');"`;
                 return `
                     <div class="live-card" onclick="openLiveGalleryItem(${origIdx})">
                         <div class="live-card-media">
-                            <img src="${item.thumb}" ${fallbackAttr} alt="${item.title}" loading="lazy">
+                            <img src="${escapeHtmlAttr(media.src)}" ${ytAttr} ${driveAttr} ${fallbackAttr} alt="${escapeHtmlAttr(item.title)}" loading="lazy">
                             <div class="live-card-overlay"></div>
-                            <span class="live-card-type">${item.badge}</span>
-                            <span class="live-card-action">${item.actionLabel}</span>
+                            <span class="live-card-type">${escapeHtmlAttr(item.badge)}</span>
+                            <span class="live-card-action">${escapeHtmlAttr(item.actionLabel)}</span>
                         </div>
                         <div class="live-card-body">
-                            <span class="live-card-meta">${item.meta}</span>
-                            <h3 class="live-card-title">${item.title}</h3>
-                            <p class="live-card-desc">${item.desc}</p>
+                            <span class="live-card-meta">${escapeHtmlAttr(item.meta)}</span>
+                            <h3 class="live-card-title">${escapeHtmlAttr(item.title)}</h3>
+                            <p class="live-card-desc">${escapeHtmlAttr(item.desc)}</p>
                         </div>
                     </div>
                 `;
@@ -3857,8 +4077,30 @@
 
         function openLiveGalleryItem(idx) {
             const item = liveGalleryItems[idx];
-            if (item && typeof item.onClick === 'function') {
+            if (!item) return;
+
+            if (typeof item.onClick === 'function') {
                 item.onClick();
+                return;
+            }
+
+            if (item.type === 'photo') {
+                const pIdx = getSafePostIndex(item);
+                if (pIdx !== -1) {
+                    openPhotoPostModal(pIdx);
+                }
+                return;
+            }
+
+            const url = item.mediaUrl || (item.youtubeId ? `https://youtu.be/${item.youtubeId}` : '');
+            if (url) {
+                openDetail(
+                    item.detailTitle || item.title,
+                    item.detailCat || item.meta,
+                    item.role || 'Satish CineVision',
+                    url,
+                    item.detailDesc || item.desc
+                );
             }
         }
 
@@ -3935,9 +4177,9 @@
             },
             {
                 id: "lz9yzXGS8Vw",
-                tag: "Short Film",
+                tag: "Short Reel",
                 cat: "Showreel • Cinematic Entry Sequence",
-                title: "Every Entry Has a Story | Cinematic Moment"
+                title: "Every Entry Has a Story | Cinematic Entry Sequence"
             },
             {
                 id: "MRwxbT0ndks",
@@ -3958,7 +4200,7 @@
                 id: "JHOIiyb1DiQ",
                 tag: "Color Grade",
                 cat: "Reel • Before vs After Grading",
-                title: "Color Grading & Cinematic Portrait Edit"
+                title: "Color Grading & Cinematic Portrait Edit | Before vs After"
             },
             {
                 id: "FPZaDtoYS_k",
@@ -4060,14 +4302,7 @@
             mediaContainer.style.aspectRatio = '16/9';
 
             if (mediaUrl.includes('youtube.com') || mediaUrl.includes('youtu.be')) {
-                let videoId = '';
-                if (mediaUrl.includes('youtu.be/')) {
-                    videoId = mediaUrl.split('youtu.be/')[1].split('?')[0];
-                } else if (mediaUrl.includes('youtube.com/shorts/')) {
-                    videoId = mediaUrl.split('youtube.com/shorts/')[1].split('?')[0];
-                } else if (mediaUrl.includes('youtube.com/watch?v=')) {
-                    videoId = mediaUrl.split('v=')[1].split('&')[0];
-                }
+                const videoId = extractYouTubeId(mediaUrl);
                 mediaContainer.innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube.com/embed/${videoId}?autoplay=1&start=0&rel=0" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="border:none;"></iframe>`;
             } else {
                 const resolvedUrl = getDriveImgUrl(mediaUrl);
@@ -4098,7 +4333,7 @@
                 <div class="modal-thumb-strip" id="modalThumbStrip">
                     ${post.photos.map((link, idx) => `
                         <div class="modal-thumb-item ${idx === startSlide ? 'active' : ''}" onclick="switchModalPhoto(${postIdx}, ${idx})">
-                            <img src="${getDriveImgUrl(link)}" onerror="this.onerror=null;this.src='${getDriveFallbackUrl(link)}';" alt="Frame ${idx + 1}">
+                            <img src="${getDriveImgUrl(link)}" data-drive-id="${escapeHtmlAttr(extractDriveId(link))}" onerror="handleMediaFallback(this, '${escapeHtmlAttr(post.title)}', 'photo');" alt="Frame ${idx + 1}">
                         </div>
                     `).join('')}
                 </div>
@@ -4106,8 +4341,8 @@
 
             mediaContainer.style.aspectRatio = 'auto';
             mediaContainer.innerHTML = `
-                <div style="position:relative; width:100%; height:440px; background:#050609; border-radius:0.5rem; overflow:hidden;">
-                    <img id="modalMainPhoto" src="${firstUrl}" onerror="this.onerror=null;this.src='${firstFallback}';" style="width:100%; height:100%; object-fit:contain;" alt="${post.title}">
+                <div style="position:relative; width:100%; height:clamp(240px, 52dvh, 460px); background:#050609; border-radius:0.5rem; overflow:hidden;">
+                    <img id="modalMainPhoto" src="${firstUrl}" data-drive-id="${escapeHtmlAttr(extractDriveId(post.photos[startSlide]))}" onerror="handleMediaFallback(this, '${escapeHtmlAttr(post.title)}', 'photo');" style="width:100%; height:100%; object-fit:contain;" alt="${escapeHtmlAttr(post.title)}">
                     ${post.photos.length > 1 ? `
                         <button type="button" class="carousel-nav-btn carousel-prev" onclick="stepModalPhoto(${postIdx}, -1)">&#10094;</button>
                         <button type="button" class="carousel-nav-btn carousel-next" onclick="stepModalPhoto(${postIdx}, 1)">&#10095;</button>
@@ -4131,9 +4366,10 @@
 
             const mainImg = document.getElementById('modalMainPhoto');
             if (mainImg) {
+                mainImg.dataset.fbStep = "0";
+                mainImg.dataset.driveId = extractDriveId(post.photos[slideIdx]);
                 mainImg.onerror = function() {
-                    this.onerror = null;
-                    this.src = getDriveFallbackUrl(post.photos[slideIdx]);
+                    handleMediaFallback(this, post.title, 'photo');
                 };
                 mainImg.src = getDriveImgUrl(post.photos[slideIdx]);
             }
