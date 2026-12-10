@@ -791,16 +791,6 @@
 
         .split-view {
             position: relative;
-            aspect-ratio: 16 / 9;
-            border-radius: 0.75rem;
-            overflow: hidden;
-            border: 1px solid var(--border-subtle);
-            cursor: ew-resize;
-            user-select: none;
-        }
-
-        .split-view {
-            position: relative;
             width: 100%;
             aspect-ratio: 4 / 5;
             max-height: min(640px, 72dvh);
@@ -882,6 +872,8 @@
             background: rgba(0, 0, 0, 0.75);
             backdrop-filter: blur(4px);
             border: 1px solid var(--border-subtle);
+            z-index: 5;
+            pointer-events: none;
         }
 
         .tag-badge.raw { left: 10px; color: var(--amber-cine); }
@@ -898,6 +890,7 @@
             align-items: center;
             justify-content: center;
             pointer-events: none;
+            z-index: 6;
         }
 
         .handle-circle {
@@ -2360,7 +2353,7 @@
                     ▶ Watch 2.39:1 Showreel
                 </button>
                 <a href="https://wa.me/919354650624?text=Hi%20Satish,%20I%20saw%20your%20cinematic%20portfolio%20and%20want%20to%20discuss%20a%20shoot."
-                    target="_blank" class="btn" style="background:#25d366; color:#000; flex:1;">
+                    target="_blank" rel="noopener noreferrer" class="btn" style="background:#25d366; color:#000; flex:1;">
                     💬 Open WhatsApp Chat
                 </a>
             </div>
@@ -2559,10 +2552,10 @@
             </div>
 
             <div style="display:flex; justify-content:center; gap:0.5rem; margin-bottom:1.5rem;">
-                <button id="viewBtnCamera" onclick="switchLabView('camera')" class="filter-btn active" style="font-weight:700;">
+                <button type="button" id="viewBtnCamera" onclick="switchLabView('camera')" class="filter-btn active" style="font-weight:700;">
                     🎥 Camera Viewfinder (Front POV)
                 </button>
-                <button id="viewBtnFloor" onclick="switchLabView('floor')" class="filter-btn">
+                <button type="button" id="viewBtnFloor" onclick="switchLabView('floor')" class="filter-btn">
                     📐 Overhead Set Floor Plan (Gaffer View)
                 </button>
             </div>
@@ -2674,10 +2667,10 @@
                             1. Facial Shadow Pattern:
                         </div>
                         <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.4rem; font-family:var(--font-mono); font-size:0.65rem;">
-                            <button onclick="setFacePattern('rembrandt')" id="btnPatRembrandt" class="filter-btn active" style="padding:0.35rem;">Rembrandt (45° Triangle)</button>
-                            <button onclick="setFacePattern('split')" id="btnPatSplit" class="filter-btn" style="padding:0.35rem;">Split (90° Noir Half)</button>
-                            <button onclick="setFacePattern('butterfly')" id="btnPatButterfly" class="filter-btn" style="padding:0.35rem;">Butterfly (Beauty Top)</button>
-                            <button onclick="setFacePattern('rim')" id="btnPatRim" class="filter-btn" style="padding:0.35rem;">Backlit Silhouette</button>
+                            <button type="button" onclick="setFacePattern('rembrandt')" id="btnPatRembrandt" class="filter-btn active" style="padding:0.35rem;">Rembrandt (45° Triangle)</button>
+                            <button type="button" onclick="setFacePattern('split')" id="btnPatSplit" class="filter-btn" style="padding:0.35rem;">Split (90° Noir Half)</button>
+                            <button type="button" onclick="setFacePattern('butterfly')" id="btnPatButterfly" class="filter-btn" style="padding:0.35rem;">Butterfly (Beauty Top)</button>
+                            <button type="button" onclick="setFacePattern('rim')" id="btnPatRim" class="filter-btn" style="padding:0.35rem;">Backlit Silhouette</button>
                         </div>
                     </div>
 
@@ -2689,11 +2682,11 @@
                         <div class="control-info" style="width:100%; margin-right:8px;">
                             <div style="display:flex; justify-content:space-between; align-items:center;">
                                 <span class="control-name"><span style="color:var(--amber-cine);">●</span> Key Light (Main Shape)</span>
-                                <button id="btn-key" onclick="toggleLight('key')" class="btn-toggle on">ON</button>
+                                <button type="button" id="btn-key" onclick="toggleLight('key')" class="btn-toggle on">ON</button>
                             </div>
                             <div style="margin-top:6px; display:flex; align-items:center; gap:6px;">
                                 <span style="font-family:var(--font-mono); font-size:0.6rem; color:var(--text-dim);">DIM</span>
-                                <input type="range" id="sliderKeyPower" min="10" max="100" value="85"
+                                <input type="range" id="sliderKeyPower" min="0" max="100" value="85"
                                     style="width:100%; accent-color:var(--amber-cine); height:3px;"
                                     oninput="updateGafferConsole()" aria-label="Key Light Dimmer">
                                 <span id="labelKeyPower" style="font-family:var(--font-mono); font-size:0.6rem; color:#fff;">85%</span>
@@ -2721,7 +2714,7 @@
                             <span class="control-name"><span style="color:#93c5fd;">●</span> Fill Reflector / Bounce</span>
                             <span class="control-desc">Lifts shadow side of character face</span>
                         </div>
-                        <button id="btn-fill" onclick="toggleLight('fill')" class="btn-toggle on">ON</button>
+                        <button type="button" id="btn-fill" onclick="toggleLight('fill')" class="btn-toggle on">ON</button>
                     </div>
 
                     <div class="control-row">
@@ -2729,7 +2722,7 @@
                             <span class="control-name"><span style="color:var(--cyan-cine);">●</span> Rim / Hair Kicker</span>
                             <span class="control-desc">Silhouettes hair &amp; shoulders from backdrop</span>
                         </div>
-                        <button id="btn-rim" onclick="toggleLight('rim')" class="btn-toggle on">ON</button>
+                        <button type="button" id="btn-rim" onclick="toggleLight('rim')" class="btn-toggle on">ON</button>
                     </div>
 
                     <div class="control-row">
@@ -2737,7 +2730,7 @@
                             <span class="control-name"><span style="color:#c084fc;">●</span> Atmospheric Haze</span>
                             <span class="control-desc">Volumetric depth &amp; beam scattering</span>
                         </div>
-                        <button id="btn-haze" onclick="toggleLight('haze')" class="btn-toggle on">ON</button>
+                        <button type="button" id="btn-haze" onclick="toggleLight('haze')" class="btn-toggle on">ON</button>
                     </div>
 
                     <div style="margin-top:0.85rem; padding-top:0.65rem; border-top:1px solid var(--border-subtle); display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:0.65rem;">
@@ -2778,17 +2771,17 @@
 
                 <div class="split-view" id="splitCanvas" style="position:relative; width:100%; aspect-ratio: 4 / 5; max-height: 640px; background:#06070a; overflow:hidden; border-radius:0.75rem; border:1px solid var(--border-subtle); cursor:ew-resize; user-select:none;">
                     <!-- Final Graded Image (Full view, zero cropping) -->
-                    <img src="https://lh3.googleusercontent.com/d/1Z9PH2s5XWABjxJClvmLQZ2E8-9lNyzHg=w1200" data-drive-id="1Z9PH2s5XWABjxJClvmLQZ2E8-9lNyzHg" onerror="handleMediaFallback(this, 'Final Rec.709 Color Grade', 'photo')" alt="Final Color Graded" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center center; background:#06070a;">
+                    <img src="https://lh3.googleusercontent.com/d/1Z9PH2s5XWABjxJClvmLQZ2E8-9lNyzHg=w1200" data-drive-id="1Z9PH2s5XWABjxJClvmLQZ2E8-9lNyzHg" onerror="handleMediaFallback(this, 'Final Rec.709 Color Grade', 'photo')" alt="Final Color Graded" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center center;">
 
                     <!-- Raw Log Image -->
                     <div class="raw-clip" id="rawClip" style="position:absolute; inset:0; width:50%; overflow:hidden; border-right:2px solid var(--amber-cine);">
-                        <img src="https://lh3.googleusercontent.com/d/10-8Asr1JkEPOMksGTiwWSg1PyR3odHvl=w1200" data-drive-id="10-8Asr1JkEPOMksGTiwWSg1PyR3odHvl" onerror="handleMediaFallback(this, 'S-Log3 Flat Raw', 'photo')" alt="Raw Log" style="position:absolute; top:0; left:0; width:100%; height:100%; max-width:none; object-fit:contain; object-position:center center; background:#06070a; filter: saturate(0.25) brightness(1.2) contrast(0.85);">
+                        <img src="https://lh3.googleusercontent.com/d/10-8Asr1JkEPOMksGTiwWSg1PyR3odHvl=w1200" data-drive-id="10-8Asr1JkEPOMksGTiwWSg1PyR3odHvl" onerror="handleMediaFallback(this, 'S-Log3 Flat Raw', 'photo')" alt="Raw Log" style="position:absolute; top:0; left:0; width:100%; height:100%; max-width:none; object-fit:contain; object-position:center center; filter: saturate(0.25) brightness(1.2) contrast(0.85);">
                     </div>
 
                     <span class="tag-badge raw">S-LOG3 FLAT RAW</span>
                     <span class="tag-badge graded">FINAL REC.709 GRADE</span>
 
-                    <div class="handle-line" id="handleLine" style="position:absolute; top:0; bottom:0; left:50%; transform:translateX(-50%); width:32px; display:flex; align-items:center; justify-content:center; pointer-events:none;">
+                    <div class="handle-line" id="handleLine" style="position:absolute; top:0; bottom:0; left:50%; transform:translateX(-50%); width:32px; display:flex; align-items:center; justify-content:center; pointer-events:none; z-index:6;">
                         <div class="handle-circle" style="width:28px; height:28px; border-radius:50%; background:var(--amber-cine); color:#000; display:flex; align-items:center; justify-content:center; font-size:0.75rem; font-weight:900; box-shadow:0 0 10px rgba(0,0,0,0.5);">↔</div>
                     </div>
                 </div>
@@ -2811,15 +2804,15 @@
 
             <!-- TIER 1: MAIN CRAFT TABS -->
             <div class="filter-row" style="margin-bottom: 0.85rem;">
-                <button onclick="setMainCraft('all')" class="filter-btn active main-craft-btn" data-craft="all">All Works</button>
-                <button onclick="setMainCraft('cinematography')" class="filter-btn main-craft-btn" data-craft="cinematography">🎥 Cinematography (4)</button>
-                <button onclick="setMainCraft('photography')" class="filter-btn main-craft-btn" data-craft="photography">📷 Photography Posts</button>
-                <button onclick="setMainCraft('editing')" class="filter-btn main-craft-btn" data-craft="editing">✂ Video Editing &amp; Color (4)</button>
+                <button type="button" onclick="setMainCraft('all')" class="filter-btn active main-craft-btn" data-craft="all">All Works</button>
+                <button type="button" onclick="setMainCraft('cinematography')" class="filter-btn main-craft-btn" data-craft="cinematography">🎥 Cinematography (4)</button>
+                <button type="button" onclick="setMainCraft('photography')" class="filter-btn main-craft-btn" data-craft="photography">📷 Photography Posts</button>
+                <button type="button" onclick="setMainCraft('editing')" class="filter-btn main-craft-btn" data-craft="editing">✂ Video Editing &amp; Color (4)</button>
             </div>
 
             <!-- TIER 2: SPECIALTY SUB-CATEGORY CHIPS -->
             <div id="subCategoryRow" style="display:flex; flex-wrap:wrap; justify-content:center; gap:0.4rem; margin-bottom:2rem;">
-                <button onclick="filterBySubtype('all')" class="filter-btn active subtype-btn" data-sub="all" style="font-size:0.68rem; padding:0.3rem 0.7rem; border-color:rgba(245,158,11,0.4);">
+                <button type="button" onclick="filterBySubtype('all')" class="filter-btn active subtype-btn" data-sub="all" style="font-size:0.68rem; padding:0.3rem 0.7rem; border-color:rgba(245,158,11,0.4);">
                     All Specializations
                 </button>
             </div>
@@ -3024,7 +3017,7 @@
 
             <div class="social-channels-grid">
                 <a href="https://wa.me/919354650624?text=Hi%20Satish,%20I%20saw%20your%20cinematic%20portfolio%20and%20want%20to%20discuss%20a%20shoot."
-                    target="_blank" class="social-link-card">
+                    target="_blank" rel="noopener noreferrer" class="social-link-card">
                     <div class="social-icon-circle icon-wa">💬</div>
                     <div class="social-info">
                         <h4>WhatsApp Direct</h4>
@@ -3032,7 +3025,7 @@
                     </div>
                 </a>
 
-                <a href="https://www.instagram.com/satish_cinevision?srtk=MWN5ZDBzM3U5MzN2cw==" target="_blank" class="social-link-card">
+                <a href="https://www.instagram.com/satish_cinevision?srtk=MWN5ZDBzM3U5MzN2cw==" target="_blank" rel="noopener noreferrer" class="social-link-card">
                     <div class="social-icon-circle icon-insta">📸</div>
                     <div class="social-info">
                         <h4>Instagram Reel</h4>
@@ -3040,7 +3033,7 @@
                     </div>
                 </a>
 
-                <a href="https://www.youtube.com/@SatishCineVision" target="_blank" class="social-link-card">
+                <a href="https://www.youtube.com/@SatishCineVision" target="_blank" rel="noopener noreferrer" class="social-link-card">
                     <div class="social-icon-circle icon-yt">▶</div>
                     <div class="social-info">
                         <h4>YouTube Channel</h4>
@@ -3048,7 +3041,7 @@
                     </div>
                 </a>
 
-                <a href="https://www.linkedin.com/in/satish-cine-vision-5663923aa?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" class="social-link-card">
+                <a href="https://www.linkedin.com/in/satish-cine-vision-5663923aa?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="social-link-card">
                     <div class="social-icon-circle icon-li">in</div>
                     <div class="social-info">
                         <h4>LinkedIn Profile</h4>
@@ -3056,7 +3049,7 @@
                     </div>
                 </a>
 
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=satishfreelancer80@gmail.com&su=Project+Inquiry" target="_blank" class="social-link-card">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=satishfreelancer80@gmail.com&su=Project+Inquiry" target="_blank" rel="noopener noreferrer" class="social-link-card">
                     <div class="social-icon-circle icon-mail">✉</div>
                     <div class="social-info">
                         <h4>Official Email</h4>
@@ -3089,15 +3082,20 @@
                             <input type="text" id="clientName" required placeholder="e.g. Rahul Sharma" class="form-input">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Shoot Type *</label>
-                            <select id="shootType" class="form-select">
-                                <option value="Short Film / Narrative">Short Film / Narrative</option>
-                                <option value="Music Video">Music Video</option>
-                                <option value="Brand Ad / Commercial">Brand Ad / Commercial</option>
-                                <option value="Fashion / Portrait Shoot">Fashion / Portrait Shoot</option>
-                                <option value="Editing & Color Work">Editing &amp; Color Work</option>
-                            </select>
+                            <label class="form-label">Phone / WhatsApp Number *</label>
+                            <input type="tel" id="clientPhone" required placeholder="Enter your 10-digit WhatsApp number" class="form-input">
                         </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Shoot Type *</label>
+                        <select id="shootType" class="form-select">
+                            <option value="Short Film / Narrative">Short Film / Narrative</option>
+                            <option value="Music Video">Music Video</option>
+                            <option value="Brand Ad / Commercial">Brand Ad / Commercial</option>
+                            <option value="Fashion / Portrait Shoot">Fashion / Portrait Shoot</option>
+                            <option value="Editing & Color Work">Editing &amp; Color Work</option>
+                        </select>
                     </div>
 
                     <div class="form-grid">
@@ -3132,7 +3130,7 @@
 
     <!-- FLOATING WHATSAPP BUTTON -->
     <a href="https://wa.me/919354650624?text=Hi%20Satish,%20I%20saw%20your%20cinematic%20portfolio%20and%20want%20to%20discuss%20a%20shoot."
-        target="_blank" class="floating-whatsapp-btn" title="Chat on WhatsApp" aria-label="WhatsApp">
+        target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" title="Chat on WhatsApp" aria-label="WhatsApp">
         💬
     </a>
 
@@ -3188,30 +3186,6 @@
     <!-- JAVASCRIPT: COMPLETE LOGIC -->
     <script>
         const MY_WHATSAPP = "919354650624";
-
-        // ==========================================
-        // COLOR FINISHING ACTION BUTTON HELPER
-        // ==========================================
-        function setGradeAction(mode) {
-            const bSplit = document.getElementById('btnActionSplit');
-            const bRaw = document.getElementById('btnActionRaw');
-            const bFinal = document.getElementById('btnActionFinal');
-
-            if (bSplit) bSplit.classList.remove('active');
-            if (bRaw) bRaw.classList.remove('active');
-            if (bFinal) bFinal.classList.remove('active');
-
-            if (mode === 'split') {
-                if (bSplit) bSplit.classList.add('active');
-                updateSlider(50);
-            } else if (mode === 'raw') {
-                if (bRaw) bRaw.classList.add('active');
-                updateSlider(100);
-            } else if (mode === 'graded') {
-                if (bFinal) bFinal.classList.add('active');
-                updateSlider(0);
-            }
-        }
 
         // ==========================================
         // 1. LIGHTING LAB GAFFER CONSOLE & PATTERNS
@@ -3318,8 +3292,8 @@
             const keyVal = keySlider ? parseInt(keySlider.value) : 85;
             const cctVal = cctSlider ? parseInt(cctSlider.value) : 3200;
 
-            if (labelKey) labelKey.textContent = keyVal + '%';
-            if (hudKeyPower) hudKeyPower.textContent = keyVal + '%';
+            if (labelKey) labelKey.textContent = lightState.key ? (keyVal + '%') : 'OFF';
+            if (hudKeyPower) hudKeyPower.textContent = lightState.key ? (keyVal + '%') : 'OFF';
 
             const factor = (cctVal - 3200) / (5600 - 3200);
             const r = Math.round(251 - factor * (251 - 220));
@@ -3419,21 +3393,30 @@
         }
 
         let dragging = false;
+        function updateSliderFromClientX(clientX) {
+            if (!splitCanvas) return;
+            const rect = splitCanvas.getBoundingClientRect();
+            if (!rect.width) return;
+            const pct = ((clientX - rect.left) / rect.width) * 100;
+            updateSlider(pct);
+        }
         if (splitCanvas) {
-            splitCanvas.addEventListener('mousedown', () => dragging = true);
+            splitCanvas.addEventListener('mousedown', (e) => {
+                dragging = true;
+                updateSliderFromClientX(e.clientX);
+            });
             window.addEventListener('mouseup', () => dragging = false);
             window.addEventListener('mousemove', (e) => {
                 if (!dragging) return;
-                const rect = splitCanvas.getBoundingClientRect();
-                const pct = ((e.clientX - rect.left) / rect.width) * 100;
-                updateSlider(pct);
+                updateSliderFromClientX(e.clientX);
             });
 
+            splitCanvas.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches.length) updateSliderFromClientX(e.touches[0].clientX);
+            }, { passive: true });
             splitCanvas.addEventListener('touchmove', (e) => {
-                const rect = splitCanvas.getBoundingClientRect();
-                const pct = ((e.touches[0].clientX - rect.left) / rect.width) * 100;
-                updateSlider(pct);
-            });
+                if (e.touches && e.touches.length) updateSliderFromClientX(e.touches[0].clientX);
+            }, { passive: true });
         }
 
         // ===================================================
@@ -3478,7 +3461,7 @@
             const chips = subTypesData[craft] || subTypesData.all;
 
             subRow.innerHTML = chips.map((c, idx) => `
-                <button onclick="filterBySubtype('${c.id}')" class="filter-btn subtype-btn ${idx === 0 ? 'active' : ''}" data-sub="${c.id}" style="font-size:0.68rem; padding:0.32rem 0.75rem;">
+                <button type="button" onclick="filterBySubtype('${c.id}')" class="filter-btn subtype-btn ${idx === 0 ? 'active' : ''}" data-sub="${c.id}" style="font-size:0.68rem; padding:0.32rem 0.75rem;">
                     ${c.label}
                 </button>
             `).join('');
@@ -4305,7 +4288,11 @@
             const modal = document.getElementById('showreelModal');
             selectShowreelItem(0);
             modal.classList.add('open');
-            history.pushState({ satishModal: 'showreel' }, '');
+            if (history.state && history.state.satishModal) {
+                history.replaceState({ satishModal: 'showreel' }, '');
+            } else {
+                history.pushState({ satishModal: 'showreel' }, '');
+            }
         }
 
         function closeShowreelModal(skipHistoryBack) {
@@ -4661,6 +4648,7 @@
         function sendWhatsAppBrief(e) {
             e.preventDefault();
             const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
             const shootType = document.getElementById('shootType').value;
             const hireRole = document.getElementById('hireRole').value;
             const shootDate = document.getElementById('shootDate').value.trim() || 'Flexible';
@@ -4670,20 +4658,23 @@
             const hasSheetUrl = GOOGLE_SHEET_SCRIPT_URL && GOOGLE_SHEET_SCRIPT_URL.startsWith('https://script.google.com/');
 
             if (hasSheetUrl) {
-                fetch(GOOGLE_SHEET_SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({
-                        clientName: name,
-                        shootType: shootType,
-                        hireRole: hireRole,
-                        shootDate: shootDate,
-                        shootNotes: shootNotes,
-                        source: 'Website Booking Form'
-                    }),
-                    keepalive: true
-                }).catch(() => {});
+                try {
+                    fetch(GOOGLE_SHEET_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({
+                            clientName: name,
+                            clientPhone: phone,
+                            shootType: shootType,
+                            hireRole: hireRole,
+                            shootDate: shootDate,
+                            shootNotes: shootNotes,
+                            source: 'Website Booking Form'
+                        }),
+                        keepalive: true
+                    }).catch(() => {});
+                } catch (err) {}
             }
 
             if (statusEl) {
@@ -4695,6 +4686,7 @@
 
             const text = "*CINEMATOGRAPHY SHOOT INQUIRY (SATISH_CineVision)*%0A%0A"
                 + "*Client/Production:* " + encodeURIComponent(name) + "%0A"
+                + "*Phone:* " + encodeURIComponent(phone) + "%0A"
                 + "*Shoot Format:* " + encodeURIComponent(shootType) + "%0A"
                 + "*Role Needed:* " + encodeURIComponent(hireRole) + "%0A"
                 + "*Date / Location:* " + encodeURIComponent(shootDate) + "%0A"
