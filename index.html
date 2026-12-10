@@ -1239,6 +1239,9 @@
             display: flex;
             align-items: center;
             gap: 5px;
+            max-width: calc(100% - 20px);
+            overflow-x: auto;
+            scrollbar-width: none;
             background: rgba(6, 7, 10, 0.72);
             backdrop-filter: blur(4px);
             padding: 4px 8px;
@@ -3121,6 +3124,7 @@
                     <button type="submit" class="btn-whatsapp-submit">
                         <span>💬</span> Transmit Brief to WhatsApp Directly
                     </button>
+                    <p id="bookingStatusMsg" style="display:none; margin-top:0.75rem; text-align:center; font-family:var(--font-mono); font-size:0.75rem; color:#10b981;"></p>
                 </form>
             </div>
         </div>
@@ -3614,6 +3618,32 @@
                     "https://drive.google.com/file/d/1Xxn8oz2QZkunYAejsge9zhrnjugbiOVD/view?usp=sharing",
                     "https://drive.google.com/file/d/1Hy801qbzWKq6bUpRufD6sLHyTTOZAlys/view?usp=sharing"
                 ]
+            },
+            {
+                personName: "Rashtra Yajna • Classical Dance",
+                handle: "@satish_cinevision",
+                category: "event",
+                badge: "Dance • 14 Photos",
+                location: "The Stein Auditorium, IHC New Delhi",
+                exif: "Stage Lighting • Classical Dance",
+                title: "Rashtra Yajna — 150th Anniversary of Vande Mataram",
+                caption: "Classical dance & live ensemble coverage of 'Rashtra Yajna' by Prathibha Prahlad & Prasiddha Repertory at The Stein Auditorium, IHC.",
+                photos: [
+                    "https://drive.google.com/file/d/11vhIgUVwXO61X91sht7l_hN5cOlQdsWN/view?usp=sharing",
+                    "https://drive.google.com/file/d/1qGUwBOyDK6cBJEhVOxQ6-V6NsmzRpEhN/view?usp=sharing",
+                    "https://drive.google.com/file/d/1OVfCfbJ3sz8LBLNL4wYBwHQUg029Uvb4/view?usp=sharing",
+                    "https://drive.google.com/file/d/1tTKMEpB-SN1gVutFr12ULRlOtWexRZlM/view?usp=sharing",
+                    "https://drive.google.com/file/d/1N-lmVYP1a1_qi8UavECTIoLhJwnxfx5Q/view?usp=sharing",
+                    "https://drive.google.com/file/d/1atMM8RMktNlBCLKTeWTXObxXL7wAlNuh/view?usp=sharing",
+                    "https://drive.google.com/file/d/1AakzTfhQuT6_YBqRqKFuhroHVxH8JPRt/view?usp=sharing",
+                    "https://drive.google.com/file/d/1DacXriP8zvq0lk0N5DhGT4bq5qgVgAcS/view?usp=sharing",
+                    "https://drive.google.com/file/d/1aQMT6VTslB9pHy7KyYZRoreSkuOBjdAg/view?usp=sharing",
+                    "https://drive.google.com/file/d/1wLw_CImcgFJgarOn2TbM0b6biWxmL0iX/view?usp=sharing",
+                    "https://drive.google.com/file/d/1C78FKgTawXjMhR_HVlnQOk0S-AWJezR7/view?usp=sharing",
+                    "https://drive.google.com/file/d/1AwRK1ks0SeSf37l62jA_3KX3d9YonWGy/view?usp=sharing",
+                    "https://drive.google.com/file/d/1s6Dp8vsTQiW0Aksj2NfoBY5767jbeMrb/view?usp=sharing",
+                    "https://drive.google.com/file/d/1EqO-6FgAv24a6vfJO0kwvttwM_wrrQkQ/view?usp=sharing"
+                ]
             }
         ];
 
@@ -4011,12 +4041,12 @@
             },
             {
                 type: "photo",
-                postIndex: 5,
-                postName: "Breast of Luck • Live Theatre",
-                badge: "Theatre • 9 Photos",
-                meta: "Event & Theatre • IHC",
-                title: "Breast of Luck — Stage Play & Talkback (Tannishtha Chatterjee & Sharib Hashmi)",
-                desc: "Stage play & talkback Q&A photography at The Stein Auditorium, India Habitat Centre.",
+                postIndex: 6,
+                postName: "Rashtra Yajna • Classical Dance",
+                badge: "Dance • 14 Photos",
+                meta: "Event & Concert • IHC",
+                title: "Rashtra Yajna — 150th Anniversary of Vande Mataram",
+                desc: "Classical dance & ensemble coverage at The Stein Auditorium, India Habitat Centre.",
                 actionLabel: "🖼️ View Series"
             }
         ];
@@ -4625,13 +4655,43 @@
             }
         });
 
+        // Paste your deployed Google Apps Script Web App URL below to auto-save every inquiry into Google Sheets:
+        const GOOGLE_SHEET_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxzZHa9pYtkyZVZOeFVQGaNn1whbN-4dmARleBPvdzRN4cbfWL00LJSa1I9-GURGWGz/exec";
+
         function sendWhatsAppBrief(e) {
             e.preventDefault();
-            const name = document.getElementById('clientName').value;
+            const name = document.getElementById('clientName').value.trim();
             const shootType = document.getElementById('shootType').value;
             const hireRole = document.getElementById('hireRole').value;
-            const shootDate = document.getElementById('shootDate').value || 'Flexible';
-            const shootNotes = document.getElementById('shootNotes').value || 'Discussion';
+            const shootDate = document.getElementById('shootDate').value.trim() || 'Flexible';
+            const shootNotes = document.getElementById('shootNotes').value.trim() || 'Discussion';
+
+            const statusEl = document.getElementById('bookingStatusMsg');
+            const hasSheetUrl = GOOGLE_SHEET_SCRIPT_URL && GOOGLE_SHEET_SCRIPT_URL.startsWith('https://script.google.com/');
+
+            if (hasSheetUrl) {
+                fetch(GOOGLE_SHEET_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        clientName: name,
+                        shootType: shootType,
+                        hireRole: hireRole,
+                        shootDate: shootDate,
+                        shootNotes: shootNotes,
+                        source: 'Website Booking Form'
+                    }),
+                    keepalive: true
+                }).catch(() => {});
+            }
+
+            if (statusEl) {
+                statusEl.textContent = hasSheetUrl
+                    ? '✓ Inquiry saved to Google Sheet & opening WhatsApp...'
+                    : '✓ Brief ready! Opening WhatsApp...';
+                statusEl.style.display = 'block';
+            }
 
             const text = "*CINEMATOGRAPHY SHOOT INQUIRY (SATISH_CineVision)*%0A%0A"
                 + "*Client/Production:* " + encodeURIComponent(name) + "%0A"
